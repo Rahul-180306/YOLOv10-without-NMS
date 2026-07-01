@@ -1,0 +1,29 @@
+2026-06-24 09:12:04 | INFO | rank=0 | Dataset verification summary:
+{
+  "dataset_name": "coco",
+  "is_coco": true,
+  "paths": {
+    "dataset_root": {
+      "path": "C:\\Users\\rahul\\yolov10-kd-hybrid\\data\\coco",
+      "exists": false
+    },
+    "train_images": {
+      "path": "C:\\Users\\rahul\\yolov10-kd-hybrid\\data\\coco\\train2017",
+      "exists": false
+    },
+    "val_images": {
+      "path": "C:\\Users\\rahul\\yolov10-kd-hybrid\\data\\coco\\val2017",
+      "exists": false
+    },
+    "train_annotations": {
+      "path": "C:\\Users\\rahul\\yolov10-kd-hybrid\\data\\coco\\annotations\\instances_train2017.json",
+      "exists": false
+    },
+    "val_annotations": {
+      "path": "C:\\Users\\rahul\\yolov10-kd-hybrid\\data\\coco\\annotations\\instances_val2017.json",
+      "exists": false
+    }
+  },
+  "all_exist": false
+}
+2026-06-24 09:12:04 | ERROR | rank=0 | One or more dataset paths are missing. See summary above.

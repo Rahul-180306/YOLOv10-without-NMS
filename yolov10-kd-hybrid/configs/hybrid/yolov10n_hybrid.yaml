@@ -1,0 +1,58 @@
+# =============================================================================
+# YOLOv10-N + Hybrid Label Supervision Configuration
+# =============================================================================
+# Enables One-to-Many + One-to-One dual-branch training (Experiment A1).
+
+experiment:
+  name: yolov10n_hybrid
+  mode: hybrid
+  seed: 42
+  output_dir: outputs/yolov10n_hybrid
+
+model:
+  student:
+    architecture: yolov10n.pt
+    num_classes: 80
+    pretrained: true
+  teacher: null
+
+data:
+  config: configs/dataset/coco.yaml
+
+training:
+  epochs: 300
+  batch_size: 16
+  imgsz: 640
+  workers: 8
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  amp: true
+  distributed: false
+  device: 0
+
+# Hybrid label assignment — both branches active during training
+hybrid:
+  enabled: true
+  o2m_weight: 1.0        # One-to-Many detection loss weight
+  o2o_weight: 1.0        # One-to-One detection loss weight
+
+distillation:
+  enabled: false
+
+validation:
+  interval: 1
+  conf_threshold: 0.001
+  iou_threshold: 0.7
+
+checkpoint:
+  save_period: 10
+  save_best: true
+  save_last: true
+
+logging:
+  tensorboard: true
+  log_interval: 50
+  verbose: true

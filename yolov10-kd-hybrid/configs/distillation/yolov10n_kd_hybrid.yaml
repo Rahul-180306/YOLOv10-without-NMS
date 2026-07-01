@@ -1,0 +1,78 @@
+# =============================================================================
+# YOLOv10-N + Hybrid + Knowledge Distillation Configuration
+# =============================================================================
+# Full proposed method: student YOLOv10-N, teacher YOLOv10-L (Experiment A6).
+
+experiment:
+  name: yolov10n_kd_hybrid
+  mode: hybrid_kd
+  seed: 42
+  output_dir: outputs/yolov10n_kd_hybrid
+
+model:
+  student:
+    architecture: yolov10n.pt
+    num_classes: 80
+    pretrained: true
+  teacher:
+    architecture: yolov10l.pt
+    num_classes: 80
+    pretrained: true
+    freeze: true           # Teacher weights never updated
+
+data:
+  config: configs/dataset/coco.yaml
+
+training:
+  epochs: 300
+  batch_size: 16         # Effective batch = batch_size * num_gpus
+  imgsz: 640
+  workers: 8
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  amp: true
+  distributed: false
+  device: 0
+
+hybrid:
+  enabled: true
+  o2m_weight: 1.0
+  o2o_weight: 1.0
+
+# Knowledge distillation loss configuration
+distillation:
+  enabled: true
+  # Loss weights: L_total = L_hybrid + alpha*L_logit + beta*L_bbox + gamma*L_feat
+  alpha: 0.5               # Logit KD weight
+  beta: 2.0                # Bbox KD weight
+  gamma: 0.5               # Feature KD weight
+  temperature: 4.0         # Softmax temperature for logit distillation
+  feature_layers:          # Neck FPN levels to align
+    - P3
+    - P4
+    - P5
+  feature_loss: mse        # mse | cosine
+  layer_weights:           # Per-layer feature loss weights
+    P3: 1.0
+    P4: 1.0
+    P5: 1.0
+  warmup_epochs: 5         # Ramp KD weights from 0 over N epochs
+  bbox_loss: giou          # l1 | giou | combined
+
+validation:
+  interval: 1
+  conf_threshold: 0.001
+  iou_threshold: 0.7
+
+checkpoint:
+  save_period: 10
+  save_best: true
+  save_last: true
+
+logging:
+  tensorboard: true
+  log_interval: 50
+  verbose: true

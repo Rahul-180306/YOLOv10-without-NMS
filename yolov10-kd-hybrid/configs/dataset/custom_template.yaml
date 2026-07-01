@@ -1,0 +1,30 @@
+# =============================================================================
+# Custom Dataset Template
+# =============================================================================
+# Copy this file and update paths/names for your dataset.
+# Expected layout (YOLO format):
+#
+#   data/custom/my_dataset/
+#   ├── images/
+#   │   ├── train/
+#   │   └── val/
+#   └── labels/
+#       ├── train/          # One .txt per image (class cx cy w h, normalized)
+#       └── val/
+
+name: custom_dataset
+task: detect
+nc: 1                        # Number of classes — UPDATE
+
+path: data/custom/my_dataset
+
+train: images/train
+val: images/val
+test: images/val
+
+# Optional COCO-style JSON (if using coco_dataset loader)
+train_annotations: null
+val_annotations: null
+
+names:
+  0: object                  # UPDATE class names

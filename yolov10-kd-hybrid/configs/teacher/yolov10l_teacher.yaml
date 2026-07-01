@@ -1,0 +1,48 @@
+# =============================================================================
+# Teacher Model Configuration (reference only — loaded via student KD config)
+# =============================================================================
+# Used when running teacher-only evaluation or ablation A7 (L vs X teacher).
+
+experiment:
+  name: yolov10l_teacher_eval
+  mode: baseline
+  seed: 42
+  output_dir: outputs/yolov10l_teacher_eval
+
+model:
+  student:
+    architecture: yolov10l.pt
+    num_classes: 80
+    pretrained: true
+  teacher: null
+
+data:
+  config: configs/dataset/coco.yaml
+
+training:
+  epochs: 0                # Eval-only config
+  batch_size: 16
+  imgsz: 640
+  workers: 8
+  amp: true
+  distributed: false
+  device: 0
+
+hybrid:
+  enabled: false
+
+distillation:
+  enabled: false
+
+validation:
+  interval: 1
+  conf_threshold: 0.001
+  iou_threshold: 0.7
+
+checkpoint:
+  save_best: false
+  save_last: false
+
+logging:
+  tensorboard: false
+  verbose: true

@@ -1,0 +1,49 @@
+experiment:
+  name: yolov10n_baseline
+  mode: baseline
+  seed: 42
+  output_dir: C:\Users\rahul\yolov10-kd-hybrid\outputs\yolov10n_baseline
+model:
+  student:
+    architecture: yolov10n.pt
+    num_classes: 80
+    pretrained: true
+  teacher: null
+data:
+  config: C:\Users\rahul\yolov10-kd-hybrid\configs\dataset\coco.yaml
+dataset:
+  name: coco
+  path: C:\Users\rahul\yolov10-kd-hybrid\data\coco
+  nc: 80
+  is_coco: true
+training:
+  epochs: 300
+  batch_size: 16
+  imgsz: 640
+  workers: 8
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  amp: true
+  distributed: false
+  device: 0
+hybrid:
+  enabled: false
+  o2m_weight: 1.0
+  o2o_weight: 1.0
+distillation:
+  enabled: false
+  alpha: 0.0
+  beta: 0.0
+  gamma: 0.0
+  temperature: 4.0
+  feature_layers:
+  - P3
+  - P4
+  - P5
+  feature_loss: mse
+  layer_weights: {}
+  warmup_epochs: 0
+  bbox_loss: giou

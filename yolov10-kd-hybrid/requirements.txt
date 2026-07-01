@@ -1,0 +1,38 @@
+# Core deep learning
+torch>=2.1.0
+torchvision>=0.16.0
+
+# YOLOv10 via Ultralytics
+ultralytics>=8.2.0
+
+# Config & utilities
+PyYAML>=6.0
+omegaconf>=2.3.0
+
+# Data & COCO evaluation
+pycocotools>=2.0.7
+opencv-python>=4.8.0
+Pillow>=10.0.0
+albumentations>=1.3.1
+
+# Metrics & logging
+tensorboard>=2.14.0
+tqdm>=4.66.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+seaborn>=0.13.0
+
+# Export & deployment
+onnx>=1.15.0
+onnxruntime-gpu>=1.16.0; platform_system != "Darwin"
+onnxruntime>=1.16.0; platform_system == "Darwin"
+onnxsim>=0.4.33
+
+# Development & testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+black>=23.0.0
+ruff>=0.1.0
+
+# Optional: edge profiling (install separately if needed)
+# thop>=0.1.1

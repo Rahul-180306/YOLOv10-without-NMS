@@ -1,0 +1,80 @@
+# =============================================================================
+# YOLOv10-N Baseline Experiment Configuration
+# =============================================================================
+# Standard training without hybrid emphasis or knowledge distillation.
+# Serves as the control group (Experiment A0).
+
+experiment:
+  name: yolov10n_baseline
+  mode: baseline  # baseline | hybrid | hybrid_kd
+  seed: 42
+  output_dir: outputs/yolov10n_baseline
+
+# -----------------------------------------------------------------------------
+# Model
+# -----------------------------------------------------------------------------
+model:
+  student:
+    architecture: yolov10n.pt  # Ultralytics pretrained weights or yaml
+    num_classes: 80
+    pretrained: true
+  # Teacher not used in baseline mode
+  teacher: null
+
+# -----------------------------------------------------------------------------
+# Dataset
+# -----------------------------------------------------------------------------
+data:
+  config: configs/dataset/coco.yaml
+
+# -----------------------------------------------------------------------------
+# Training hyperparameters
+# -----------------------------------------------------------------------------
+training:
+  epochs: 300
+  batch_size: 16
+  imgsz: 640
+  workers: 8
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  amp: true              # Mixed precision FP16
+  distributed: false     # Set true + torchrun for multi-GPU
+  device: 0              # GPU id or "cpu"
+
+# -----------------------------------------------------------------------------
+# Hybrid supervision (inactive for baseline; kept for schema consistency)
+# -----------------------------------------------------------------------------
+hybrid:
+  enabled: false
+  o2m_weight: 1.0
+  o2o_weight: 1.0
+
+# -----------------------------------------------------------------------------
+# Knowledge distillation (inactive for baseline)
+# -----------------------------------------------------------------------------
+distillation:
+  enabled: false
+
+# -----------------------------------------------------------------------------
+# Validation & checkpointing
+# -----------------------------------------------------------------------------
+validation:
+  interval: 1            # Validate every N epochs
+  conf_threshold: 0.001
+  iou_threshold: 0.7
+
+checkpoint:
+  save_period: 10        # Save every N epochs (-1 to disable periodic)
+  save_best: true
+  save_last: true
+
+# -----------------------------------------------------------------------------
+# Logging
+# -----------------------------------------------------------------------------
+logging:
+  tensorboard: true
+  log_interval: 50       # Log every N batches
+  verbose: true
